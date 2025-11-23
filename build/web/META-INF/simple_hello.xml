@@ -1,0 +1,21 @@
+<%-- File: web/simple_hello.jsp --%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>JSP Hello</title>
+    </head>
+    <body>
+        <h1>JSP Example Output</h1>
+        
+        <% 
+            // Write a JSP program to print "HELLO" using Java (scriptlet)
+            String message = "HELLO";
+            out.println("<p>The message from the Java scriptlet is: <b>" + message + "</b></p>"); 
+        %>
+        
+        <%-- Or even simpler using an expression tag: --%>
+        <p>The message using an expression tag is: <b><%= "HELLO" %></b></p>
+    </body>
+</html>

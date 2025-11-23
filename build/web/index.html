@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SIMS - Add New Student</title>
+   <style>
+    /* Basic Setup and Background (Unchanged) */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7f6;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Container for the form (Unchanged) */
+    .form-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 450px;
+    }
+
+    h1 {
+        color: #0056b3;
+        margin-top: 0;
+        text-align: center;
+        border-bottom: 2px solid #0056b3;
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+    }
+
+    /* Styling for all labels (Unchanged) */
+    label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    /* Styling for inputs */
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    /* --- IMPROVEMENT: Styling for the List Box --- */
+    select[multiple] {
+        width: 100%;
+        padding: 5px; /* Reduced padding inside the box */
+        border: 1px solid #999;
+        border-radius: 5px;
+        box-sizing: border-box;
+        height: 120px; /* Slightly taller for better visibility */
+        font-size: 15px;
+        background-color: #e9e9e9; /* Light background for the list */
+    }
+    
+    /* IMPROVEMENT: Style for selected options (more visible blue) */
+    select[multiple] option:checked {
+        background-color: #007bff; /* Primary blue background */
+        color: white;
+    }
+    /* ------------------------------------------- */
+    
+    /* Submit Button Styling (Unchanged) */
+    input[type="submit"] {
+        background-color: #28a745;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 18px;
+        width: 100%;
+        transition: background-color 0.3s ease;
+        margin-top: 20px; /* Added margin for separation */
+    }
+
+    input[type="submit"]:hover {
+        background-color: #218838;
+    }
+    
+    /* Link Styling (Unchanged) */
+    .view-link {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .view-link a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .view-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Add New Student</h1>
+        
+        <form action="StudentServlet" method="POST"> 
+            
+            <label for="name">Student Name:</label>
+            <input type="text" id="name" name="studentName" placeholder="Enter full name" required>
+            
+            <label for="regNum">Registration Number:</label>
+            <input type="text" id="regNum" name="regNumber" placeholder="e.g., SIMS-105" required>
+            
+            <label for="subjects">Select Subjects (Hold Ctrl/Cmd):</label>
+            <select id="subjects" name="subject" multiple size="4" required>
+                <option value="Java">Advanced Java</option>
+                <option value="DBMS">Database Management</option>
+                <option value="OS">Operating Systems</option>
+                <option value="Networking">Computer Networking</option>
+            </select>
+            
+            <input type="submit" value="Add Student">
+        </form>
+    </div>
+    
+    <div class="view-link">
+        <p><a href="StudentServlet?action=list">View All Students</a></p>
+    </div>
+    
+</body>
+</html>
